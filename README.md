@@ -41,32 +41,50 @@ The **Onelogica Intelligence Mesh** — modular platforms designed to plug into 
 
 ```mermaid
 flowchart TB
-  subgraph Core["Intelligence Layer"]
-    GLAM["GLAM<br/><small>Behavioral Intelligence</small>"]
-    DOOT["DOOT<br/><small>Conversational AI</small>"]
-    KENSHO["KENSHO<br/><small>Decision Intelligence</small>"]
+  subgraph Trust["Trust Layer"]
+    NV["NEURALVOUCH AI"]
+    VACH["VACH"]
+    ESG["ESG"]
+  end
+
+  subgraph Core["Trust + Operations Platforms"]
+    ISAM["iSAM 2.O"]
+    ICRM["iCRM"]
+  end
+
+  subgraph Intel["Intelligence Layer"]
+    GLAM["GLAM"]
+    DOOT["DOOT"]
+    KENSHO["KENSHO"]
   end
 
   subgraph Ops["Operations Layer"]
-    ISAM["iSAM 2.O<br/><small>Workplace OS</small>"]
-    PITSTOP["PITSTOP<br/><small>Service & Ops</small>"]
-    EAS["EAS<br/><small>Enterprise Apps</small>"]
+    PITSTOP["PITSTOP"]
+    EAS["EAS"]
   end
 
-  subgraph Trust["Trust Layer"]
-    ESG["ESG<br/><small>Sustainability</small>"]
-    VACH["VACH<br/><small>Voice & Identity</small>"]
-    NV["NEURALVOUCH AI<br/><small>Verification</small>"]
-  end
+  NV --> VACH
+  VACH --> ISAM
+  VACH --> ICRM
+  ESG --> ISAM
+  ESG --> ICRM
 
   GLAM --> ISAM
   DOOT --> ISAM
+  DOOT --> ICRM
+  KENSHO --> ICRM
   KENSHO --> PITSTOP
+
+  ISAM --> PITSTOP
+  ICRM --> EAS
   ISAM --> EAS
-  ESG --> EAS
-  VACH --> DOOT
-  NV --> VACH
+  PITSTOP --> EAS
 ```
+
+| Layer | iSAM 2.O | iCRM |
+| :--- | :--- | :--- |
+| **Trust** | SSO · MFA · RBAC · tenant isolation · audit | CRM data governance · access control · compliance trails |
+| **Operations** | HR · payroll · timesheets · helpdesk · workplace | Pipeline · accounts · opportunities · revenue ops |
 
 <br />
 
@@ -107,6 +125,21 @@ AI-driven lifestyle and media intelligence for modern brands.
   <tr>
     <td width="50%" valign="top">
 
+### iCRM — Revenue & Relationship OS
+
+Onelogica's **CRM platform** — pipeline, accounts, and customer operations with enterprise-grade trust.
+
+- Pipeline funnel, leads, opportunities, and partner management
+- Role-based access, audit trails, and governed customer data
+- Salesforce-style workflows with modern cloud-native delivery
+
+[![Live](https://img.shields.io/badge/Demo-iCRM-0A2540?style=flat-square&logo=salesforce&logoColor=white)](https://onelogica.com)
+
+**Stack:** Cloud-native · CRM · Analytics · Integrations
+
+    </td>
+    <td width="50%" valign="top">
+
 ### DOOT — Conversational AI
 
 Intelligent bots and automation for customer and workplace engagement.
@@ -117,6 +150,8 @@ Intelligent bots and automation for customer and workplace engagement.
 [![Repo](https://img.shields.io/badge/Code-DootBot__arm-2563EB?style=flat-square&logo=github)](https://github.com/onelogica-com/DootBot_arm)
 
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
 
 ### PITSTOP — Service Operations
@@ -124,6 +159,13 @@ Intelligent bots and automation for customer and workplace engagement.
 Operational tooling and templates for service-delivery teams.
 
 [![Repo](https://img.shields.io/badge/Code-PitStopArmtemplate-2563EB?style=flat-square&logo=github)](https://github.com/onelogica-com/PitStopArmtemplate)
+
+    </td>
+    <td width="50%" valign="top">
+
+### KENSHO — Decision Intelligence
+
+AI-driven decision support across sales, service, and operations workflows.
 
     </td>
   </tr>
@@ -200,7 +242,7 @@ Public repositories maintained by the Onelogica engineering team.
 | [`csv_merger`](https://github.com/onelogica-com/csv_merger) · [`pdfmerger`](https://github.com/onelogica-com/pdfmerger) | Data utility tools |
 | [`onelogicians`](https://github.com/onelogica-com/onelogicians) | Internal engineering resources |
 
-> Private repositories (including **iSAM 2.O**) are available to authorized team members and partners.
+> Private repositories (including **iSAM 2.O** and **iCRM_updated**) are available to authorized team members and partners.
 
 ---
 
